@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Experience — Sahil Kirmani</title>
+  <meta name="description" content="Sahil Kirmani's professional experience — Healthcare BD, Institutional Sales, and Digital Project execution." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    /* ── TIMELINE ─────────────────────────────────── */
+    .timeline {
+      position: relative;
+      padding-left: clamp(28px, 4vw, 56px);
+    }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 1px;
+      background: linear-gradient(to bottom, var(--accent), rgba(79,195,247,0.3), transparent);
+    }
+    .timeline__item { position: relative; margin-bottom: 56px; }
+    .timeline__item:last-child { margin-bottom: 0; }
+    .timeline__dot {
+      position: absolute; left: calc(-1 * clamp(28px, 4vw, 56px));
+      top: 4px; width: 10px; height: 10px; border-radius: 50%;
+      background: var(--bg-2); border: 1px solid var(--accent); transform: translateX(-4px);
+    }
+    .timeline__dot--edu { border-color: var(--accent-warm); }
+    .timeline__dot-inner { position: absolute; inset: 2px; border-radius: 50%; background: var(--accent); }
+    .timeline__dot--edu .timeline__dot-inner { background: var(--accent-warm); }
+    .timeline__content {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+      padding: clamp(24px, 3.5vw, 44px); transition: border-color 0.4s;
+    }
+    .timeline__content:hover { border-color: rgba(79,195,247,0.2); }
+    .timeline__badge {
+      display: inline-flex; font-family: var(--font-mono); font-size: 9px;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--accent); border: 1px solid rgba(79,195,247,0.3);
+      padding: 2px 8px; border-radius: 2px; margin-bottom: 16px;
+    }
+    .timeline__badge--edu { color: var(--accent-warm); border-color: rgba(232,168,124,0.3); }
+    .timeline__role {
+      font-family: var(--font-display); font-size: clamp(22px, 3vw, 32px);
+      letter-spacing: 0.03em; color: var(--text-primary); margin-bottom: 6px;
+    }
+    .timeline__company { font-size: 13px; color: var(--text-tertiary); letter-spacing: 0.05em; margin-bottom: 24px; }
+    .timeline__achievements { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+    .timeline__achievements li {
+      font-size: 14px; color: var(--text-secondary);
+      padding-left: 20px; position: relative; line-height: 1.65;
+    }
+    .timeline__achievements li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 12px; }
+    .timeline__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    /* Impact numbers */
+    .impact__strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: 4px; overflow: hidden;
+      margin-bottom: clamp(48px, 7vw, 80px);
+    }
+    .impact__cell {
+      background: var(--bg-2); padding: clamp(24px, 3.5vw, 40px);
+      text-align: center; transition: background 0.4s;
+    }
+    .impact__cell:hover { background: var(--surface); }
+    .impact__num {
+      font-family: var(--font-display); font-size: clamp(40px, 6vw, 64px);
+      color: var(--text-primary); line-height: 1; display: block;
+    }
+    .impact__num span { color: var(--accent); }
+    .impact__label {
+      display: block; margin-top: 8px; font-family: var(--font-mono); font-size: 9px;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-tertiary); line-height: 1.5;
+    }
+
+    /* Projects grid */
+    .exp-projects__grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px,100%), 1fr)); gap: 16px;
+    }
+    .exp-project__card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+      padding: clamp(24px, 3.5vw, 40px); transition: border-color 0.4s, transform 0.4s var(--ease-out);
+      position: relative; overflow: hidden;
+    }
+    .exp-project__card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      transform: scaleX(0); transition: transform 0.5s var(--ease-out);
+    }
+    .exp-project__card:hover { border-color: rgba(79,195,247,0.2); transform: translateY(-4px); }
+    .exp-project__card:hover::before { transform: scaleX(1); }
+    .exp-project__type {
+      font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 12px; display: block;
+    }
+    .exp-project__title {
+      font-family: var(--font-display); font-size: clamp(22px, 2.5vw, 28px);
+      letter-spacing: 0.03em; color: var(--text-primary); margin-bottom: 14px; line-height: 1.05;
+    }
+    .exp-project__desc { font-size: 13px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 20px; }
+    .exp-project__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  </style>
+</head>
+<body class="is-loading">
+  <div id="loader"><div class="loader__logo">SK</div><div class="loader__bar-wrap"><div class="loader__bar-fill" id="loaderFill"></div></div><div class="loader__pct" id="loaderPct">0%</div></div>
+  <div id="pageTransition" aria-hidden="true"></div>
+  <div id="scrollProgress" aria-hidden="true"><div id="scrollBar"></div></div>
+  <div id="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"></div></div>
+
+  <nav id="nav" role="navigation" aria-label="Primary">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo" data-transition>SK</a>
+      <ul class="nav__links" role="list">
+        <li><a href="index.html" class="nav__link" data-transition>Home</a></li>
+        <li><a href="about.html" class="nav__link" data-transition>About</a></li>
+        <li><a href="experience.html" class="nav__link active" data-transition>Experience</a></li>
+        <li><a href="skills.html" class="nav__link" data-transition>Skills</a></li>
+        <li><a href="contact.html" class="nav__link nav__link--cta" data-transition>Connect</a></li>
+      </ul>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="page-hero">
+      <div class="page-hero__content">
+        <div class="page-hero__eyebrow">
+          <div class="page-hero__eyebrow-dot"></div>
+          <span>03 — Experience</span>
+        </div>
+        <h1 class="page-hero__title">THE<br>WORK<br><em>DONE</em></h1>
+      </div>
+    </section>
+
+    <!-- IMPACT NUMBERS -->
+    <section style="background:var(--bg-2)">
+      <div class="section__container">
+        <div class="impact__strip">
+          <div class="impact__cell reveal-up">
+            <span class="impact__num">5<span>+</span></span>
+            <span class="impact__label">Major Hospitals<br>Accessed</span>
+          </div>
+          <div class="impact__cell reveal-up">
+            <span class="impact__num">4</span>
+            <span class="impact__label">Medical Specialties<br>Covered</span>
+          </div>
+          <div class="impact__cell reveal-up">
+            <span class="impact__num">2</span>
+            <span class="impact__label">Territories<br>Built</span>
+          </div>
+          <div class="impact__cell reveal-up">
+            <span class="impact__num">0<span>→</span></span>
+            <span class="impact__label">Starting Point<br>Each Time</span>
+          </div>
+        </div>
+
+        <!-- TIMELINE -->
+        <div class="section__label reveal-up">
+          <span class="section__num">—</span>
+          <div class="section__label-line"></div>
+          <span>Professional Journey</span>
+        </div>
+        <h2 class="section__title reveal-up">Experience<br><em>Ledger</em></h2>
+
+        <div class="timeline" role="list">
+
+          <article class="timeline__item reveal-up" role="listitem">
+            <div class="timeline__dot"><div class="timeline__dot-inner"></div></div>
+            <div class="timeline__content">
+              <span class="timeline__badge">Current</span>
+              <h3 class="timeline__role">Business Development Executive</h3>
+              <p class="timeline__company">Proteinology Biosciences · InClinic Pharma — J&K Territory</p>
+              <ul class="timeline__achievements">
+                <li>Secured C-Suite access at SKIMS, SMHS, JVC, and Florence Hospital — J&K's highest-security government institutions</li>
+                <li>Executed greenfield market entry across dual company territories simultaneously from absolute zero</li>
+                <li>Multi-specialty clinical detailing: Orthopaedics · Oncology · General Medicine · Dental</li>
+                <li>Designed and presented formal BD proposals directly to hospital administration and department heads</li>
+                <li>Independently established retail consignment network across Srinagar with no prior distribution infrastructure</li>
+                <li>Built KOL relationships across specialties — enabling repeat engagement and referral-based pipeline development</li>
+              </ul>
+              <div class="timeline__tags">
+                <span class="tag">Institutional Sales</span>
+                <span class="tag">Territory Launch</span>
+                <span class="tag">Clinical BD</span>
+                <span class="tag">KOL Management</span>
+                <span class="tag">Greenfield</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline__item reveal-up" role="listitem">
+            <div class="timeline__dot"><div class="timeline__dot-inner"></div></div>
+            <div class="timeline__content">
+              <h3 class="timeline__role">Inside Sales Associate</h3>
+              <p class="timeline__company">InAcademy IQ — B2B Consultative Sales</p>
+              <ul class="timeline__achievements">
+                <li>Managed high-volume B2B pipeline with KPI-driven performance targets across varied stakeholder profiles</li>
+                <li>Applied solution-based selling frameworks — diagnosing client problems before proposing any product</li>
+                <li>Built commercial discipline and pipeline management habits foundational to every subsequent BD role</li>
+              </ul>
+              <div class="timeline__tags">
+                <span class="tag">B2B Sales</span>
+                <span class="tag">Pipeline Management</span>
+                <span class="tag">Consultative Selling</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline__item reveal-up" role="listitem">
+            <div class="timeline__dot timeline__dot--edu"><div class="timeline__dot-inner"></div></div>
+            <div class="timeline__content">
+              <span class="timeline__badge timeline__badge--edu">Education</span>
+              <h3 class="timeline__role">Bachelor of Computer Applications</h3>
+              <p class="timeline__company">University of Kashmir</p>
+              <ul class="timeline__achievements">
+                <li>Foundation in analytical thinking, data management, and systems architecture</li>
+                <li>Hands-on exposure to CRM tools, sales analytics platforms, and digital detailing systems</li>
+                <li>Built early front-end development capabilities that grew into a standalone professional competency</li>
+              </ul>
+              <div class="timeline__tags">
+                <span class="tag">Computer Applications</span>
+                <span class="tag">Analytics</span>
+                <span class="tag">Development Foundation</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- DIGITAL PROJECTS -->
+    <section style="background:var(--bg)">
+      <div class="section__container">
+        <div class="section__label reveal-up">
+          <span class="section__num">—</span>
+          <div class="section__label-line"></div>
+          <span>Built Work</span>
+        </div>
+        <h2 class="section__title reveal-up">Digital<br><em>Projects</em></h2>
+        <div class="exp-projects__grid">
+          <article class="exp-project__card reveal-up">
+            <span class="exp-project__type">Portfolio · Personal Identity</span>
+            <h3 class="exp-project__title">Personal Portfolio V2</h3>
+            <p class="exp-project__desc">Cinematic digital identity experience — GSAP timelines, Three.js particle canvas, Lenis smooth scroll. Engineered to feel like a premium technology product.</p>
+            <div class="exp-project__tags">
+              <span class="tag">HTML5</span><span class="tag">GSAP</span>
+              <span class="tag">Three.js</span><span class="tag">Netlify</span>
+            </div>
+          </article>
+          <article class="exp-project__card reveal-up">
+            <span class="exp-project__type">Food & Hospitality Tech</span>
+            <h3 class="exp-project__title">Daawat Bulk Food</h3>
+            <p class="exp-project__desc">Commercial landing page for bulk food catering. Conversion-focused architecture with WhatsApp inquiry flow, menu display, and mobile-first performance.</p>
+            <div class="exp-project__tags">
+              <span class="tag">HTML/CSS/JS</span><span class="tag">WhatsApp API</span>
+              <span class="tag">Mobile-First</span>
+            </div>
+          </article>
+          <article class="exp-project__card reveal-up">
+            <span class="exp-project__type">Branding Systems</span>
+            <h3 class="exp-project__title">Brand Identity Systems</h3>
+            <p class="exp-project__desc">Visual identity work for local businesses — complete brand systems including logos, color palettes, typography guidelines, and digital-first collateral.</p>
+            <div class="exp-project__tags">
+              <span class="tag">Canva Pro</span><span class="tag">Figma</span>
+              <span class="tag">Brand Strategy</span>
+            </div>
+          </article>
+          <article class="exp-project__card reveal-up">
+            <span class="exp-project__type">Business · Web</span>
+            <h3 class="exp-project__title">SME Web Presence</h3>
+            <p class="exp-project__desc">Client-facing landing pages for SMEs — mobile-first performance, local SEO architecture, and high-conversion design systems built for real business outcomes.</p>
+            <div class="exp-project__tags">
+              <span class="tag">HTML/CSS/JS</span><span class="tag">Local SEO</span>
+              <span class="tag">Conversion Design</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <section style="background:var(--bg-2)">
+      <div class="section__container" style="text-align:center">
+        <div class="section__label reveal-up" style="justify-content:center">
+          <span class="section__num">—</span>
+          <div class="section__label-line"></div>
+          <span>Next</span>
+        </div>
+        <h2 class="section__title reveal-up" style="margin-bottom:32px">See the Full<br><em>Capability Stack</em></h2>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap" class="reveal-up">
+          <a href="skills.html" class="btn btn--primary" data-transition>
+            <span>Skills Overview</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H5M12 2v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </a>
+          <a href="contact.html" class="btn btn--ghost" data-transition><span>Let's Connect</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <p class="footer__copy">&copy; 2024 Sahil Kirmani · Srinagar, J&K</p>
+    <p class="footer__craft">Designed & Built with <span>precision</span></p>
+  </footer>
+
+  <div class="wa-float">
+    <span class="wa-float__label">Let's connect</span>
+    <a href="https://wa.me/918494040471?text=Hi%20Sahil%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="wa-float__btn" aria-label="Chat on WhatsApp">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+    </a>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="shared.js"></script>
+</body>
+</html>

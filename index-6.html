@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sahil Kirmani — Healthcare BD & Creative Technologist</title>
+  <meta name="description" content="Sahil Kirmani — Healthcare Institutional BD, Creative Technologist, and Digital Builder from Srinagar, J&K." />
+  <link rel="canonical" href="https://cvsahil.netlify.app/" />
+  <meta property="og:title" content="Sahil Kirmani — Healthcare BD & Creative Technologist" />
+  <meta property="og:description" content="Healthcare BD professional with elite institutional access across J&K. Builder of digital brands and market strategies." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sahil Kirmani","url":"https://cvsahil.netlify.app","email":"sahilkirmani98@gmail.com","telephone":"+918494040471","address":{"@type":"PostalAddress","addressLocality":"Srinagar","addressRegion":"J&K","addressCountry":"IN"},"sameAs":["https://github.com/sahilkirmani98","https://linkedin.com/in/sahilkirmani"]}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    /* ── HERO ─────────────────────────────────────── */
+    #hero {
+      position: relative; min-height: 100svh;
+      display: flex; align-items: center; overflow: hidden;
+    }
+    #heroCanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hero__noise {
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 200px 200px; pointer-events: none; opacity: 0.6; mix-blend-mode: overlay;
+    }
+    .hero__gradient {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(79,195,247,0.06) 0%, transparent 70%),
+                  radial-gradient(ellipse 50% 40% at 20% 30%, rgba(124,158,232,0.04) 0%, transparent 60%),
+                  radial-gradient(ellipse 60% 50% at 80% 20%, rgba(232,168,124,0.03) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero__content {
+      position: relative; z-index: 2;
+      padding: 0 clamp(24px, 8vw, 120px); padding-top: 120px;
+      width: 100%; max-width: 1400px; margin: 0 auto;
+    }
+    .hero__eyebrow {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--text-tertiary);
+      margin-bottom: 32px; opacity: 0; transform: translateY(12px);
+    }
+    .hero__eyebrow-dot {
+      width: 5px; height: 5px; border-radius: 50%; background: var(--accent);
+      animation: pulse-dot 2.5s ease-in-out infinite;
+    }
+    @keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
+    .hero__name {
+      display: block; font-family: var(--font-display);
+      font-size: clamp(72px, 16vw, 220px); line-height: 0.88;
+      letter-spacing: -0.01em; color: var(--text-primary);
+      margin-bottom: 40px; overflow: hidden;
+    }
+    .hero__name-line { display: block; opacity: 0; transform: translateY(100%); }
+    .hero__name-line--offset {
+      padding-left: clamp(0px, 6vw, 80px);
+      color: transparent; -webkit-text-stroke: 1px rgba(232,234,237,0.25);
+    }
+    .hero__descriptor {
+      display: flex; flex-wrap: wrap; gap: 24px;
+      margin-bottom: 56px; opacity: 0; transform: translateY(16px);
+    }
+    .hero__desc-item {
+      font-size: clamp(11px, 1.4vw, 13px); letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--text-secondary);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .hero__desc-sep { width: 24px; height: 1px; background: var(--border-bright); }
+    .hero__ctas {
+      display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+      margin-bottom: 80px; opacity: 0; transform: translateY(16px);
+    }
+    .hero__stats {
+      display: flex; align-items: center; gap: clamp(24px, 4vw, 60px);
+      opacity: 0; transform: translateY(16px);
+    }
+    .hero__stat-num {
+      display: block; font-family: var(--font-display);
+      font-size: clamp(36px, 5vw, 56px); line-height: 1; color: var(--text-primary);
+    }
+    .hero__stat-label {
+      display: block; margin-top: 4px; font-size: 10px;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--text-tertiary); line-height: 1.5;
+    }
+    .hero__stat-sep { width: 1px; height: 48px; background: var(--border); }
+    .hero__scroll {
+      position: absolute; bottom: 40px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      opacity: 0; animation: fadeIn 1s ease 2.5s forwards;
+    }
+    @keyframes fadeIn { to { opacity: 1; } }
+    .hero__scroll-line {
+      width: 1px; height: 56px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse { 0%,100%{opacity:.6;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(0.8)} }
+    .hero__scroll-text {
+      font-family: var(--font-mono); font-size: 9px;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-tertiary);
+      writing-mode: vertical-lr; transform: rotate(180deg);
+    }
+
+    /* ── ABOUT PREVIEW ────────────────────────────── */
+    #about { background: var(--bg-2); }
+    .about__grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(40px, 6vw, 80px); }
+    .about__sticky { position: sticky; top: 100px; align-self: start; }
+    .about__headline {
+      font-family: var(--font-display); font-size: clamp(52px, 8vw, 88px);
+      line-height: 0.9; color: var(--text-primary); margin-bottom: 24px;
+    }
+    .about__headline em { font-style: normal; color: var(--accent); }
+    .about__location {
+      display: flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 10px;
+      letter-spacing: 0.18em; color: var(--text-tertiary);
+      margin-bottom: 32px;
+    }
+    .about__right { display: flex; flex-direction: column; gap: 32px; }
+    .about__card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 4px; padding: clamp(28px, 4vw, 44px);
+      transition: border-color 0.4s;
+    }
+    .about__card:hover { border-color: rgba(79,195,247,0.18); }
+    .about__text {
+      font-size: 15px; line-height: 1.75; color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+    .about__text:last-child { margin-bottom: 0; }
+    .about__text strong { color: var(--text-primary); font-weight: 500; }
+    .about__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .about__details { border-top: 1px solid var(--border); padding-top: 24px; display: flex; flex-direction: column; gap: 14px; }
+    .about__detail { display: flex; gap: 20px; align-items: baseline; }
+    .about__detail-label {
+      font-family: var(--font-mono); font-size: 10px;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--text-tertiary); min-width: 80px;
+    }
+    .about__detail-val { font-size: 13px; color: var(--text-secondary); }
+    .about__cta-wrap { margin-top: 8px; }
+    @media (max-width: 900px) {
+      .about__grid { grid-template-columns: 1fr; }
+      .about__sticky { position: static; }
+    }
+
+    /* ── SKILLS PREVIEW ───────────────────────────── */
+    #skills { background: var(--bg); }
+    .skills__grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px,100%), 1fr));
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: 4px; overflow: hidden;
+    }
+    .skill__card {
+      background: var(--bg); padding: clamp(28px, 4vw, 44px);
+      position: relative; overflow: hidden; transition: background 0.4s;
+    }
+    .skill__card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-cool));
+      transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease-out);
+    }
+    .skill__card:hover { background: var(--surface); }
+    .skill__card:hover::after { transform: scaleX(1); }
+    .skill__icon { font-size: 20px; margin-bottom: 20px; display: block; line-height: 1; }
+    .skill__title {
+      font-family: var(--font-display); font-size: clamp(22px, 3vw, 28px);
+      letter-spacing: 0.04em; color: var(--text-primary); margin-bottom: 20px;
+    }
+    .skill__list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px; }
+    .skill__list li { font-size: 13px; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
+    .skill__list li::before { content: ''; width: 3px; height: 3px; border-radius: 50%; background: var(--accent); flex-shrink: 0; opacity: 0.6; }
+    .skill__bar-wrap { height: 2px; background: var(--border); border-radius: 2px; overflow: hidden; }
+    .skill__bar { height: 100%; background: linear-gradient(90deg, var(--accent-cool), var(--accent)); width: 0%; border-radius: 2px; transition: width 1.2s var(--ease-out); }
+    .skill__bar-pct { margin-top: 8px; font-family: var(--font-mono); font-size: 10px; color: var(--text-tertiary); letter-spacing: 0.1em; }
+
+    /* ── PROJECTS ─────────────────────────────────── */
+    #projects { background: var(--bg-2); }
+    .projects__grid { display: grid; grid-template-columns: repeat(2,1fr); gap: clamp(16px,2vw,24px); }
+    .project__card {
+      position: relative; overflow: hidden; border-radius: 4px;
+      border: 1px solid var(--border); background: var(--surface);
+      padding: clamp(28px, 4vw, 44px);
+      transition: border-color 0.4s, transform 0.4s var(--ease-out);
+    }
+    .project__card:hover { border-color: rgba(79,195,247,0.25); transform: translateY(-4px); }
+    .project__card-glow {
+      position: absolute; width: 200px; height: 200px; border-radius: 50%;
+      background: radial-gradient(circle, var(--glow) 0%, transparent 70%);
+      pointer-events: none; opacity: 0; transition: opacity 0.4s; transform: translate(-50%,-50%);
+    }
+    .project__card:hover .project__card-glow { opacity: 1; }
+    .project__meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .project__type { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+    .project__year { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.15em; color: var(--text-tertiary); }
+    .project__title { font-family: var(--font-display); font-size: clamp(22px,3vw,32px); letter-spacing: 0.02em; color: var(--text-primary); margin-bottom: 14px; line-height: 1.05; }
+    .project__desc { font-size: 13px; line-height: 1.7; color: var(--text-secondary); margin-bottom: 24px; }
+    .project__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 28px; }
+    .project__link { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); transition: gap 0.3s; }
+    .project__link:hover { gap: 14px; }
+    .project__card--featured { grid-column: span 2; }
+    .project__card--featured .project__title { font-size: clamp(28px,4vw,44px); }
+    .project__card--featured .project__desc { max-width: 560px; }
+    @media (max-width: 640px) {
+      .projects__grid { grid-template-columns: 1fr; }
+      .project__card--featured { grid-column: span 1; }
+    }
+
+    /* ── PHILOSOPHY ───────────────────────────────── */
+    #philosophy { background: var(--bg); overflow: hidden; }
+    .philosophy__inner { max-width: var(--container); margin: 0 auto; padding: 0 clamp(24px,5vw,60px); padding-top: var(--section-pad); padding-bottom: var(--section-pad); }
+    .philosophy__quote { margin: clamp(48px,7vw,80px) 0; }
+    .philosophy__text {
+      font-family: var(--font-display); font-size: clamp(48px,9vw,120px);
+      line-height: 0.88; letter-spacing: 0.01em; color: var(--text-primary); margin-bottom: 24px;
+    }
+    .philosophy__text em { font-style: normal; color: var(--accent); }
+    .philosophy__cite { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-tertiary); font-style: normal; }
+    .philosophy__pillars {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: 4px; overflow: hidden; margin-bottom: 40px;
+    }
+    .philosophy__pillar { background: var(--bg); padding: clamp(24px,3.5vw,40px); transition: background 0.4s; }
+    .philosophy__pillar:hover { background: var(--surface); }
+    .philosophy__pillar-num { display: block; font-family: var(--font-display); font-size: 40px; color: var(--border-bright); margin-bottom: 16px; line-height: 1; }
+    .philosophy__pillar h3 { font-family: var(--font-display); font-size: 20px; letter-spacing: 0.04em; color: var(--text-primary); margin-bottom: 12px; }
+    .philosophy__pillar p { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
+
+    /* ── CONTACT STRIP ────────────────────────────── */
+    #contact-strip { background: var(--bg-2); }
+    .cstrip__inner {
+      max-width: var(--container); margin: 0 auto;
+      padding: var(--section-pad) clamp(24px,5vw,60px);
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    .cstrip__title {
+      font-family: var(--font-display); font-size: clamp(56px,10vw,120px);
+      line-height: 0.88; color: var(--text-primary); margin-bottom: 24px;
+    }
+    .cstrip__title em { font-style: normal; color: var(--accent); }
+    .cstrip__sub { font-size: 15px; color: var(--text-secondary); max-width: 480px; line-height: 1.7; margin-bottom: 48px; }
+    .cstrip__actions { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  </style>
+</head>
+<body class="is-loading">
+
+  <div id="loader" aria-label="Loading">
+    <div class="loader__logo">SK</div>
+    <div class="loader__bar-wrap"><div class="loader__bar-fill" id="loaderFill"></div></div>
+    <div class="loader__pct" id="loaderPct">0%</div>
+    <div class="loader__status">Initializing</div>
+  </div>
+
+  <div id="pageTransition" aria-hidden="true"></div>
+  <div id="scrollProgress" aria-hidden="true"><div id="scrollBar"></div></div>
+
+  <div id="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"></div>
+  </div>
+
+  <nav id="nav" role="navigation" aria-label="Primary">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo" data-transition>SK</a>
+      <ul class="nav__links" role="list">
+        <li><a href="index.html" class="nav__link active" data-transition>Home</a></li>
+        <li><a href="about.html" class="nav__link" data-transition>About</a></li>
+        <li><a href="experience.html" class="nav__link" data-transition>Experience</a></li>
+        <li><a href="skills.html" class="nav__link" data-transition>Skills</a></li>
+        <li><a href="contact.html" class="nav__link nav__link--cta" data-transition>Connect</a></li>
+      </ul>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main id="main" role="main">
+
+    <!-- HERO -->
+    <section id="hero" aria-labelledby="heroName">
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero__noise" aria-hidden="true"></div>
+      <div class="hero__gradient" aria-hidden="true"></div>
+      <div class="hero__content">
+        <div class="hero__eyebrow" id="heroEyebrow">
+          <div class="hero__eyebrow-dot"></div>
+          <span>Srinagar, J&K · India</span>
+          <div class="hero__desc-sep"></div>
+          <span>Healthcare BD · Digital Builder</span>
+        </div>
+        <h1 class="hero__name" id="heroName" aria-label="Sahil Kirmani">
+          <span class="hero__name-line" id="heroLine1">SAHIL</span>
+          <span class="hero__name-line hero__name-line--offset" id="heroLine2">KIRMANI</span>
+        </h1>
+        <div class="hero__descriptor" id="heroDesc">
+          <span class="hero__desc-item">Healthcare BD</span>
+          <div class="hero__desc-sep"></div>
+          <span class="hero__desc-item">Institutional Sales</span>
+          <div class="hero__desc-sep"></div>
+          <span class="hero__desc-item">Creative Technologist</span>
+          <div class="hero__desc-sep"></div>
+          <span class="hero__desc-item">Digital Builder</span>
+        </div>
+        <div class="hero__ctas" id="heroCtas">
+          <a href="experience.html" class="btn btn--primary" data-transition>
+            <span>View Work</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 12L12 2M12 2H5M12 2v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </a>
+          <a href="contact.html" class="btn btn--ghost" data-transition><span>Let's Talk</span></a>
+        </div>
+        <div class="hero__stats" id="heroStats" aria-label="Key highlights">
+          <div class="hero__stat">
+            <span class="hero__stat-num" data-count="5">0</span>
+            <span class="hero__stat-label">Hospitals<br>Penetrated</span>
+          </div>
+          <div class="hero__stat-sep" aria-hidden="true"></div>
+          <div class="hero__stat">
+            <span class="hero__stat-num" data-count="4">0</span>
+            <span class="hero__stat-label">Specialties<br>Covered</span>
+          </div>
+          <div class="hero__stat-sep" aria-hidden="true"></div>
+          <div class="hero__stat">
+            <span class="hero__stat-num" data-count="3">0</span>
+            <span class="hero__stat-label">Years<br>Building</span>
+          </div>
+          <div class="hero__stat-sep" aria-hidden="true"></div>
+          <div class="hero__stat">
+            <span class="hero__stat-num" data-count="2">0</span>
+            <span class="hero__stat-label">Territories<br>Developed</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero__scroll" aria-hidden="true">
+        <div class="hero__scroll-line"></div>
+        <span class="hero__scroll-text">Scroll</span>
+      </div>
+    </section>
+
+    <!-- ABOUT PREVIEW -->
+    <section id="about" aria-labelledby="about-h">
+      <div class="section__container">
+        <div class="about__grid">
+          <div class="about__sticky">
+            <div class="section__label reveal-up">
+              <span class="section__num">01</span>
+              <div class="section__label-line"></div>
+              <span>About</span>
+            </div>
+            <h2 id="about-h" class="about__headline reveal-up">Built<br><em>Different.</em><br>Wired for<br>Exceptional.</h2>
+            <div class="about__location reveal-up">
+              <span class="hero__eyebrow-dot" style="animation-delay:0s"></span>
+              <span>Srinagar, J&K · 34.0837° N</span>
+            </div>
+            <div class="about__cta-wrap reveal-up">
+              <a href="about.html" class="btn btn--ghost" data-transition>
+                <span>Full Story</span>
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H5M12 2v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="about__right">
+            <div class="about__card reveal-up">
+              <p class="about__text">I operate at the intersection of <strong>clinical intelligence</strong> and <strong>commercial strategy</strong> — a rare profile in Indian healthcare sales. Where most field reps chase retail scripts, I secure meetings with Hospital Directors, Medical Superintendents, and HODs at J&K's most guarded government institutions.</p>
+              <p class="about__text">Beyond the hospital corridor, I build — websites, brands, digital systems, and growth engines. My BCA foundation fuses with hands-on execution across front-end development, UI design, and digital strategy.</p>
+              <p class="about__text">J&K isn't just my territory. It's my <strong>unfair advantage</strong>.</p>
+            </div>
+            <div class="about__chips reveal-up">
+              <span class="chip">Healthcare BD</span>
+              <span class="chip">Clinical Intelligence</span>
+              <span class="chip">Digital Builder</span>
+              <span class="chip">Territory Expert</span>
+              <span class="chip">KOL Management</span>
+              <span class="chip">Creative Technologist</span>
+            </div>
+            <div class="about__details reveal-up">
+              <div class="about__detail"><span class="about__detail-label">Location</span><span class="about__detail-val">Srinagar, J&K · India</span></div>
+              <div class="about__detail"><span class="about__detail-label">Languages</span><span class="about__detail-val">English · Urdu · Kashmiri · Hindi</span></div>
+              <div class="about__detail"><span class="about__detail-label">Mobility</span><span class="about__detail-val">Pan-India Ready</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS PREVIEW -->
+    <section id="skills" aria-labelledby="skills-h">
+      <div class="section__container">
+        <div class="section__label reveal-up">
+          <span class="section__num">02</span>
+          <div class="section__label-line"></div>
+          <span>Expertise</span>
+        </div>
+        <h2 id="skills-h" class="section__title reveal-up">Skill<br><em>Architecture</em></h2>
+        <div class="skills__grid">
+          <article class="skill__card reveal-up">
+            <span class="skill__icon">⚕</span>
+            <h3 class="skill__title">Healthcare Sales</h3>
+            <ul class="skill__list">
+              <li>Institutional BD</li><li>C-Suite Engagement</li>
+              <li>Specialist Detailing</li><li>KOL Management</li>
+            </ul>
+            <div class="skill__bar-wrap"><div class="skill__bar" data-pct="92"></div></div>
+            <div class="skill__bar-pct">92%</div>
+          </article>
+          <article class="skill__card reveal-up">
+            <span class="skill__icon">&lt;/&gt;</span>
+            <h3 class="skill__title">Front-End Dev</h3>
+            <ul class="skill__list">
+              <li>HTML5 / CSS3</li><li>JavaScript ES6+</li>
+              <li>GSAP Animations</li><li>Responsive Systems</li>
+            </ul>
+            <div class="skill__bar-wrap"><div class="skill__bar" data-pct="78"></div></div>
+            <div class="skill__bar-pct">78%</div>
+          </article>
+          <article class="skill__card reveal-up">
+            <span class="skill__icon">◈</span>
+            <h3 class="skill__title">Design & Brand</h3>
+            <ul class="skill__list">
+              <li>Brand Identity</li><li>UI / UX Concepts</li>
+              <li>Visual Hierarchy</li><li>Typography Systems</li>
+            </ul>
+            <div class="skill__bar-wrap"><div class="skill__bar" data-pct="82"></div></div>
+            <div class="skill__bar-pct">82%</div>
+          </article>
+          <article class="skill__card reveal-up">
+            <span class="skill__icon">↑</span>
+            <h3 class="skill__title">SEO & Growth</h3>
+            <ul class="skill__list">
+              <li>On-Page SEO</li><li>Schema Markup</li>
+              <li>Content Strategy</li><li>Conversion Architecture</li>
+            </ul>
+            <div class="skill__bar-wrap"><div class="skill__bar" data-pct="74"></div></div>
+            <div class="skill__bar-pct">74%</div>
+          </article>
+        </div>
+        <div style="margin-top:40px;text-align:center">
+          <a href="skills.html" class="btn btn--ghost" data-transition>
+            <span>All Capabilities</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H5M12 2v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" aria-labelledby="proj-h">
+      <div class="section__container">
+        <div class="section__label reveal-up">
+          <span class="section__num">03</span>
+          <div class="section__label-line"></div>
+          <span>Work</span>
+        </div>
+        <h2 id="proj-h" class="section__title reveal-up">Selected<br><em>Projects</em></h2>
+        <div class="projects__grid">
+          <article class="project__card project__card--featured reveal-up">
+            <div class="project__card-glow"></div>
+            <div class="project__meta">
+              <span class="project__type">Portfolio · Personal Identity</span>
+            </div>
+            <h3 class="project__title">Personal Portfolio V2</h3>
+            <p class="project__desc">Cinematic digital identity experience built with GSAP, Three.js particle systems, and Lenis smooth scroll. Designed to feel like a premium technology company — not a template portfolio.</p>
+            <div class="project__tags">
+              <span class="tag">HTML5</span><span class="tag">CSS3</span>
+              <span class="tag">GSAP</span><span class="tag">Three.js</span>
+              <span class="tag">Lenis</span><span class="tag">Netlify</span>
+            </div>
+            <a href="https://cvsahil.netlify.app" target="_blank" rel="noopener" class="project__link">
+              <span>Live Site</span>
+              <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H5M12 2v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </a>
+          </article>
+          <article class="project__card reveal-up">
+            <div class="project__card-glow"></div>
+            <div class="project__meta"><span class="project__type">Food & Hospitality</span></div>
+            <h3 class="project__title">Daawat Bulk Food</h3>
+            <p class="project__desc">Commercial landing page for bulk food catering brand. Conversion-focused layout with menu display, inquiry forms, and WhatsApp lead capture.</p>
+            <div class="project__tags"><span class="tag">HTML</span><span class="tag">CSS3</span><span class="tag">JS</span><span class="tag">WhatsApp API</span></div>
+            <a href="#" class="project__link"><span>View Project</span><svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H5M12 2v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+          </article>
+          <article class="project__card reveal-up">
+            <div class="project__card-glow"></div>
+            <div class="project__meta"><span class="project__type">Branding · Identity</span></div>
+            <h3 class="project__title">Brand Identity Systems</h3>
+            <p class="project__desc">Visual identity systems for local businesses — logos, color palettes, typography, and brand guideline documents built for digital-first presence.</p>
+            <div class="project__tags"><span class="tag">Canva Pro</span><span class="tag">Figma</span><span class="tag">Brand Strategy</span></div>
+            <a href="#" class="project__link"><span>View Concepts</span><svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H5M12 2v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHILOSOPHY -->
+    <section id="philosophy">
+      <div class="philosophy__inner">
+        <div class="section__label reveal-up">
+          <span class="section__num">04</span>
+          <div class="section__label-line"></div>
+          <span>Philosophy</span>
+        </div>
+        <blockquote class="philosophy__quote reveal-up">
+          <p class="philosophy__text">The most valuable<br><em>territory</em> is not<br>on any map.</p>
+          <cite class="philosophy__cite">— S. Kirmani</cite>
+        </blockquote>
+        <div class="philosophy__pillars reveal-up">
+          <div class="philosophy__pillar">
+            <span class="philosophy__pillar-num">I</span>
+            <h3>Clinical Peer, Not Product Pusher</h3>
+            <p>I speak the doctor's language — NF-κB inhibition, osseointegration, fracture healing cascades. Science builds trust that scripts never will.</p>
+          </div>
+          <div class="philosophy__pillar">
+            <span class="philosophy__pillar-num">II</span>
+            <h3>Zero-to-One Execution</h3>
+            <p>Built from absolute zero — no team, no brand, no prior market. That's not a limitation; it's proof of engine power under no favorable conditions.</p>
+          </div>
+          <div class="philosophy__pillar">
+            <span class="philosophy__pillar-num">III</span>
+            <h3>Geography is Leverage</h3>
+            <p>J&K isn't a hardship posting — it's an untapped frontier. Those who understand it first will own it longest.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT STRIP -->
+    <section id="contact-strip">
+      <div class="cstrip__inner">
+        <div class="section__label reveal-up" style="justify-content:center">
+          <span class="section__num">05</span>
+          <div class="section__label-line"></div>
+          <span>Connect</span>
+        </div>
+        <h2 class="cstrip__title reveal-up">Let's Build<br><em>Something</em><br>Extraordinary.</h2>
+        <p class="cstrip__sub reveal-up">Available for MNC pharma · surgical device · specialty BD engagements. Also open to web design, branding, and digital growth collaborations.</p>
+        <div class="cstrip__actions reveal-up">
+          <a href="https://wa.me/918494040471?text=Hi%20Sahil%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener" class="btn btn--primary">
+            <span>Start a Conversation</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H5M12 2v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </a>
+          <a href="contact.html" class="btn btn--ghost" data-transition><span>Full Contact Page</span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer role="contentinfo">
+    <p class="footer__copy">&copy; 2024 Sahil Kirmani · Srinagar, J&K</p>
+    <p class="footer__craft">Designed & Built with <span>precision</span></p>
+  </footer>
+
+  <!-- WhatsApp Float -->
+  <div class="wa-float">
+    <span class="wa-float__label">Let's connect</span>
+    <a href="https://wa.me/918494040471?text=Hi%20Sahil%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="wa-float__btn" aria-label="Chat on WhatsApp">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+    </a>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="shared.js"></script>
+  <script>
+  // Hero canvas particle system
+  (function() {
+    const canvas = document.getElementById('heroCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let W, H, particles = [];
+    let mouseInfluence = { x: 0, y: 0 };
+    let targetMX = 0.5, targetMY = 0.5;
+
+    function resize() {
+      W = canvas.width = canvas.offsetWidth;
+      H = canvas.height = canvas.offsetHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    canvas.addEventListener('mousemove', e => {
+      const r = canvas.getBoundingClientRect();
+      targetMX = (e.clientX - r.left) / r.width;
+      targetMY = (e.clientY - r.top) / r.height;
+    });
+
+    class Particle {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = Math.random() * W; this.y = Math.random() * H;
+        this.vx = (Math.random() - 0.5) * 0.3; this.vy = (Math.random() - 0.5) * 0.3;
+        this.r = Math.random() * 1.5 + 0.3; this.alpha = Math.random() * 0.4 + 0.1;
+        this.color = Math.random() > 0.7 ? '#4fc3f7' : Math.random() > 0.5 ? '#7c9ee8' : '#e8eaed';
+      }
+      update() {
+        const dx = mouseInfluence.x * W - this.x, dy = mouseInfluence.y * H - this.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 180) { this.vx += dx / dist * 0.015; this.vy += dy / dist * 0.015; }
+        this.vx *= 0.98; this.vy *= 0.98;
+        this.x += this.vx; this.y += this.vy;
+        if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
+      }
+      draw() {
+        ctx.beginPath(); ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        ctx.fillStyle = this.color; ctx.globalAlpha = this.alpha; ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+    function drawConnections() {
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x, dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 100) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(79,195,247,${(1 - dist / 100) * 0.08})`;
+            ctx.lineWidth = 0.5; ctx.stroke();
+          }
+        }
+      }
+    }
+
+    let frameId;
+    function render() {
+      mouseInfluence.x += (targetMX - mouseInfluence.x) * 0.05;
+      mouseInfluence.y += (targetMY - mouseInfluence.y) * 0.05;
+      ctx.clearRect(0, 0, W, H);
+      drawConnections();
+      particles.forEach(p => { p.update(); p.draw(); });
+      frameId = requestAnimationFrame(render);
+    }
+    render();
+
+    new IntersectionObserver(entries => {
+      if (!entries[0].isIntersecting) cancelAnimationFrame(frameId);
+      else render();
+    }).observe(canvas);
+  })();
+
+  // Hero entrance animation
+  function onPageReady() {
+    const eyebrow = document.getElementById('heroEyebrow');
+    const line1 = document.getElementById('heroLine1');
+    const line2 = document.getElementById('heroLine2');
+    const desc = document.getElementById('heroDesc');
+    const ctas = document.getElementById('heroCtas');
+    const stats = document.getElementById('heroStats');
+    const ease = 'power3.out';
+    if (typeof gsap !== 'undefined') {
+      const tl = gsap.timeline({ defaults: { ease, duration: 0.9 } });
+      tl.to(eyebrow, { opacity: 1, y: 0, duration: 0.6 })
+        .to(line1, { opacity: 1, y: 0, duration: 0.8 }, '-=0.2')
+        .to(line2, { opacity: 1, y: 0, duration: 0.8 }, '-=0.5')
+        .to(desc, { opacity: 1, y: 0, duration: 0.7 }, '-=0.4')
+        .to(ctas, { opacity: 1, y: 0, duration: 0.6 }, '-=0.3')
+        .to(stats, { opacity: 1, y: 0, duration: 0.6 }, '-=0.3');
+    } else {
+      [eyebrow, line1, line2, desc, ctas, stats].forEach((el, i) => {
+        if (el) setTimeout(() => { el.style.transition = 'opacity 0.8s ease, transform 0.8s ease'; el.style.opacity = '1'; el.style.transform = 'none'; }, i * 150);
+      });
+    }
+  }
+  </script>
+</body>
+</html>

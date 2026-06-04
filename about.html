@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>About — Sahil Kirmani</title>
+  <meta name="description" content="The story of Sahil Kirmani — Healthcare BD professional, creative technologist, and digital builder from Srinagar, J&K." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    /* ── ABOUT PAGE STYLES ────────────────────────── */
+    .about-body { background: var(--bg-2); }
+
+    .identity__grid {
+      display: grid; grid-template-columns: 1fr 1.5fr;
+      gap: clamp(40px, 6vw, 100px); align-items: start;
+    }
+    .identity__left { position: sticky; top: 100px; }
+    .identity__monogram {
+      font-family: var(--font-display);
+      font-size: clamp(120px, 20vw, 240px);
+      line-height: 0.8; color: transparent;
+      -webkit-text-stroke: 1px rgba(79,195,247,0.2);
+      margin-bottom: 32px; user-select: none;
+    }
+    .identity__tagline {
+      font-family: var(--font-display); font-size: clamp(28px, 4vw, 42px);
+      color: var(--text-primary); line-height: 1.05; margin-bottom: 20px;
+    }
+    .identity__tagline em { font-style: normal; color: var(--accent); }
+    .identity__meta { display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
+    .identity__meta-row { display: flex; gap: 16px; align-items: baseline; }
+    .identity__meta-label {
+      font-family: var(--font-mono); font-size: 9px;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--text-tertiary); min-width: 72px;
+    }
+    .identity__meta-val { font-size: 13px; color: var(--text-secondary); }
+
+    .story { display: flex; flex-direction: column; gap: 56px; }
+    .story__block { border-left: 1px solid var(--border); padding-left: 32px; position: relative; }
+    .story__block::before {
+      content: ''; position: absolute; left: -4px; top: 6px;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--bg-2); border: 1px solid var(--accent);
+    }
+    .story__label {
+      font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+    }
+    .story__heading {
+      font-family: var(--font-display); font-size: clamp(28px, 4vw, 44px);
+      letter-spacing: 0.02em; color: var(--text-primary); margin-bottom: 20px; line-height: 1.0;
+    }
+    .story__text { font-size: 15px; line-height: 1.8; color: var(--text-secondary); margin-bottom: 16px; }
+    .story__text:last-child { margin-bottom: 0; }
+    .story__text strong { color: var(--text-primary); font-weight: 500; }
+
+    /* Values grid */
+    .values__grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: 4px; overflow: hidden;
+    }
+    .value__card {
+      background: var(--bg-2); padding: clamp(24px, 3.5vw, 40px);
+      transition: background 0.4s;
+    }
+    .value__card:hover { background: var(--surface); }
+    .value__num {
+      font-family: var(--font-display); font-size: 48px;
+      color: rgba(79,195,247,0.12); margin-bottom: 16px; line-height: 1;
+    }
+    .value__title {
+      font-family: var(--font-display); font-size: 22px;
+      letter-spacing: 0.04em; color: var(--text-primary); margin-bottom: 12px;
+    }
+    .value__desc { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
+
+    /* Expertise bands */
+    .expertise__list { display: flex; flex-direction: column; gap: 2px; margin-top: 48px; }
+    .expertise__row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 24px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 2px;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .expertise__row:hover { border-color: rgba(79,195,247,0.2); background: rgba(79,195,247,0.03); }
+    .expertise__name { font-family: var(--font-display); font-size: 20px; letter-spacing: 0.04em; color: var(--text-primary); }
+    .expertise__domains { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .expertise__domain {
+      font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--text-tertiary);
+      border: 1px solid var(--border); padding: 3px 8px; border-radius: 2px;
+    }
+
+    /* CTA section */
+    .about-cta { background: var(--bg); }
+    .about-cta__inner {
+      max-width: var(--container); margin: 0 auto;
+      padding: var(--section-pad) clamp(24px, 5vw, 60px);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 32px;
+    }
+    .about-cta__text h2 {
+      font-family: var(--font-display); font-size: clamp(40px, 6vw, 72px);
+      line-height: 0.9; color: var(--text-primary); margin-bottom: 12px;
+    }
+    .about-cta__text h2 em { font-style: normal; color: var(--accent); }
+    .about-cta__text p { font-size: 14px; color: var(--text-secondary); max-width: 380px; line-height: 1.7; }
+    .about-cta__actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    @media (max-width: 900px) {
+      .identity__grid { grid-template-columns: 1fr; }
+      .identity__left { position: static; }
+      .about-cta__inner { flex-direction: column; }
+    }
+  </style>
+</head>
+<body class="is-loading about-body">
+  <div id="loader"><div class="loader__logo">SK</div><div class="loader__bar-wrap"><div class="loader__bar-fill" id="loaderFill"></div></div><div class="loader__pct" id="loaderPct">0%</div></div>
+  <div id="pageTransition" aria-hidden="true"></div>
+  <div id="scrollProgress" aria-hidden="true"><div id="scrollBar"></div></div>
+  <div id="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"></div></div>
+
+  <nav id="nav" role="navigation" aria-label="Primary">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo" data-transition>SK</a>
+      <ul class="nav__links" role="list">
+        <li><a href="index.html" class="nav__link" data-transition>Home</a></li>
+        <li><a href="about.html" class="nav__link active" data-transition>About</a></li>
+        <li><a href="experience.html" class="nav__link" data-transition>Experience</a></li>
+        <li><a href="skills.html" class="nav__link" data-transition>Skills</a></li>
+        <li><a href="contact.html" class="nav__link nav__link--cta" data-transition>Connect</a></li>
+      </ul>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="page-hero__content">
+        <div class="page-hero__eyebrow">
+          <div class="page-hero__eyebrow-dot"></div>
+          <span>01 — About</span>
+        </div>
+        <h1 class="page-hero__title">THE<br>STORY<br><em>BEHIND</em></h1>
+      </div>
+    </section>
+
+    <!-- IDENTITY + STORY -->
+    <section style="background:var(--bg-2)">
+      <div class="section__container">
+        <div class="identity__grid">
+          <div class="identity__left reveal-up">
+            <div class="identity__monogram">SK</div>
+            <h2 class="identity__tagline">Built<br><em>Different.</em><br>Wired for<br>Exceptional.</h2>
+            <div class="identity__meta">
+              <div class="identity__meta-row">
+                <span class="identity__meta-label">Location</span>
+                <span class="identity__meta-val">Srinagar, J&K · India</span>
+              </div>
+              <div class="identity__meta-row">
+                <span class="identity__meta-label">Languages</span>
+                <span class="identity__meta-val">English · Urdu · Kashmiri · Hindi</span>
+              </div>
+              <div class="identity__meta-row">
+                <span class="identity__meta-label">Mobility</span>
+                <span class="identity__meta-val">Pan-India Ready</span>
+              </div>
+              <div class="identity__meta-row">
+                <span class="identity__meta-label">Education</span>
+                <span class="identity__meta-val">BCA · University of Kashmir</span>
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <span class="chip">Healthcare BD</span>
+              <span class="chip">Clinical Intelligence</span>
+              <span class="chip">Digital Builder</span>
+              <span class="chip">Territory Expert</span>
+              <span class="chip">KOL Management</span>
+              <span class="chip">Creative Technologist</span>
+            </div>
+          </div>
+
+          <div class="story">
+            <div class="story__block reveal-up">
+              <div class="story__label">Origin</div>
+              <h3 class="story__heading">Where Most See a Remote Market,<br>I See an Unfair Advantage</h3>
+              <p class="story__text">I'm Sahil Kirmani — a healthcare BD professional and creative technologist operating from Srinagar, J&K. My background sits at a rare intersection: the commercial rigour of institutional pharma sales and the systems-thinking of a digital builder.</p>
+              <p class="story__text">J&K is not a market most people understand. Most reps pass through. I stayed, mapped it, and built access where none existed. That's not circumstance — that's a cultivated capability.</p>
+            </div>
+
+            <div class="story__block reveal-up">
+              <div class="story__label">Commercial Intelligence</div>
+              <h3 class="story__heading">Clinical Access. Commercial Strategy. Institutional Trust.</h3>
+              <p class="story__text">My work in healthcare BD isn't about visit counts or sample distribution. It's about <strong>securing the right rooms</strong> — Hospital Directors, Medical Superintendents, and Department Heads at SKIMS, SMHS, JVC, and Florence Hospital.</p>
+              <p class="story__text">Multi-specialty fluency across <strong>Orthopaedics, Oncology, General Medicine, and Dental</strong> means I can speak in the language of the clinician — not just the product. That scientific credibility is the foundation every BD relationship is built on.</p>
+              <p class="story__text">I entered dual territories (Proteinology Biosciences + InClinic Pharma) from <strong>absolute zero</strong> — no prior market, no team, no brand awareness. What I built from scratch isn't just a territory; it's a replicable playbook.</p>
+            </div>
+
+            <div class="story__block reveal-up">
+              <div class="story__label">Digital Intelligence</div>
+              <h3 class="story__heading">The Technologist Running Alongside the BD Professional</h3>
+              <p class="story__text">My BCA foundation didn't stay academic. I build. Websites, brand identities, digital growth systems — designed with the same discipline I apply to market development. Every project is conversion-oriented, every design decision intentional.</p>
+              <p class="story__text">I've built commercial landing pages, bulk food ordering platforms, SME web presences, and this portfolio — all with production-level attention to motion design, mobile performance, and business outcomes.</p>
+              <p class="story__text">This isn't a side hobby. It's an <strong>integrated capability stack</strong> that makes me more effective in every commercial context I operate in.</p>
+            </div>
+
+            <div class="story__block reveal-up">
+              <div class="story__label">Orientation</div>
+              <h3 class="story__heading">Where I'm Pointed</h3>
+              <p class="story__text">MNC pharma. Surgical and implant devices. Specialty BD. Markets that reward deep knowledge, institutional relationships, and the ability to build from scratch. Companies like <strong>Abbott India, Stryker, Medtronic, Cipla, Zimmer Biomet, J&J MedTech</strong>.</p>
+              <p class="story__text">I don't apply to roles. I identify where my capability set creates the highest leverage — and pursue those conversations with precision.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALUES -->
+    <section style="background:var(--bg)">
+      <div class="section__container">
+        <div class="section__label reveal-up">
+          <span class="section__num">—</span>
+          <div class="section__label-line"></div>
+          <span>Operating System</span>
+        </div>
+        <h2 class="section__title reveal-up">Core<br><em>Principles</em></h2>
+        <div class="values__grid">
+          <div class="value__card reveal-up">
+            <div class="value__num">01</div>
+            <h3 class="value__title">Science Over Scripts</h3>
+            <p class="value__desc">Clinical peer fluency — NF-κB inhibition, osseointegration, fracture cascade pharmacology. The credibility that separates access from influence.</p>
+          </div>
+          <div class="value__card reveal-up">
+            <div class="value__num">02</div>
+            <h3 class="value__title">Zero-to-One Bias</h3>
+            <p class="value__desc">I am most effective when starting from nothing. Greenfield territory. Blank digital canvas. The absence of infrastructure is where real builders differentiate.</p>
+          </div>
+          <div class="value__card reveal-up">
+            <div class="value__num">03</div>
+            <h3 class="value__title">Precision, Not Volume</h3>
+            <p class="value__desc">One surgical proposal to the right CMO outperforms a hundred retail calls. One well-architected landing page converts better than ten templated ones.</p>
+          </div>
+          <div class="value__card reveal-up">
+            <div class="value__num">04</div>
+            <h3 class="value__title">Geography as Leverage</h3>
+            <p class="value__desc">J&K is an untapped frontier for institutional healthcare. The access I've built here is genuinely rare — and durable.</p>
+          </div>
+        </div>
+
+        <!-- Expertise rows -->
+        <div class="expertise__list reveal-up" style="margin-top:64px">
+          <div class="section__label" style="margin-bottom:24px">
+            <span class="section__num">—</span>
+            <div class="section__label-line"></div>
+            <span>Capability Domains</span>
+          </div>
+          <div class="expertise__row">
+            <span class="expertise__name">Healthcare Sales</span>
+            <div class="expertise__domains">
+              <span class="expertise__domain">Institutional</span>
+              <span class="expertise__domain">C-Suite</span>
+              <span class="expertise__domain">KOL</span>
+            </div>
+          </div>
+          <div class="expertise__row">
+            <span class="expertise__name">Front-End Development</span>
+            <div class="expertise__domains">
+              <span class="expertise__domain">HTML/CSS/JS</span>
+              <span class="expertise__domain">GSAP</span>
+              <span class="expertise__domain">Netlify</span>
+            </div>
+          </div>
+          <div class="expertise__row">
+            <span class="expertise__name">Brand & Design</span>
+            <div class="expertise__domains">
+              <span class="expertise__domain">Identity</span>
+              <span class="expertise__domain">UI/UX</span>
+              <span class="expertise__domain">Figma</span>
+            </div>
+          </div>
+          <div class="expertise__row">
+            <span class="expertise__name">Digital Growth</span>
+            <div class="expertise__domains">
+              <span class="expertise__domain">SEO</span>
+              <span class="expertise__domain">Analytics</span>
+              <span class="expertise__domain">Conversion</span>
+            </div>
+          </div>
+          <div class="expertise__row">
+            <span class="expertise__name">B2B Sales</span>
+            <div class="expertise__domains">
+              <span class="expertise__domain">Pipeline</span>
+              <span class="expertise__domain">Consultative</span>
+              <span class="expertise__domain">KPI-Driven</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT CTA -->
+    <section class="about-cta">
+      <div class="about-cta__inner">
+        <div class="about-cta__text reveal-up">
+          <h2>Ready to<br><em>Build</em> Together?</h2>
+          <p>Whether it's a BD conversation, a creative project, or an unusual collaboration — I'm reachable and responsive.</p>
+        </div>
+        <div class="about-cta__actions reveal-up">
+          <a href="https://wa.me/918494040471?text=Hi%20Sahil%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener" class="btn btn--primary">
+            <span>WhatsApp</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H5M12 2v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </a>
+          <a href="experience.html" class="btn btn--ghost" data-transition><span>See Experience</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <p class="footer__copy">&copy; 2024 Sahil Kirmani · Srinagar, J&K</p>
+    <p class="footer__craft">Designed & Built with <span>precision</span></p>
+  </footer>
+
+  <div class="wa-float">
+    <span class="wa-float__label">Let's connect</span>
+    <a href="https://wa.me/918494040471?text=Hi%20Sahil%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="wa-float__btn" aria-label="Chat on WhatsApp">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+    </a>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="shared.js"></script>
+</body>
+</html>

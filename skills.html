@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Skills — Sahil Kirmani</title>
+  <meta name="description" content="Sahil Kirmani's full capability stack — Healthcare Sales, Front-End Development, Brand Design, and Digital Growth." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    /* ── SKILL CARDS ──────────────────────────────── */
+    .skills__grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px,100%), 1fr));
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: 4px; overflow: hidden;
+    }
+    .skill__card {
+      background: var(--bg-2); padding: clamp(28px, 4vw, 48px);
+      position: relative; overflow: hidden; transition: background 0.4s;
+      display: flex; flex-direction: column;
+    }
+    .skill__card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-cool));
+      transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease-out);
+    }
+    .skill__card:hover { background: var(--surface); }
+    .skill__card:hover::after { transform: scaleX(1); }
+    .skill__icon { font-size: 22px; margin-bottom: 24px; display: block; line-height: 1; }
+    .skill__title {
+      font-family: var(--font-display); font-size: clamp(24px, 3vw, 32px);
+      letter-spacing: 0.04em; color: var(--text-primary); margin-bottom: 24px;
+    }
+    .skill__list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; flex: 1; }
+    .skill__list li { font-size: 14px; color: var(--text-secondary); display: flex; align-items: center; gap: 10px; }
+    .skill__list li::before { content: ''; width: 3px; height: 3px; border-radius: 50%; background: var(--accent); flex-shrink: 0; opacity: 0.7; }
+    .skill__bar-wrap { height: 2px; background: var(--border); border-radius: 2px; overflow: hidden; }
+    .skill__bar { height: 100%; background: linear-gradient(90deg, var(--accent-cool), var(--accent)); width: 0%; border-radius: 2px; transition: width 1.2s var(--ease-out); }
+    .skill__bar-pct { margin-top: 10px; font-family: var(--font-mono); font-size: 10px; color: var(--text-tertiary); letter-spacing: 0.1em; }
+
+    /* Tools matrix */
+    .tools__section { background: var(--bg); }
+    .tools__grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px,100%), 1fr));
+      gap: clamp(16px, 2vw, 24px);
+    }
+    .tools__category {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+      padding: clamp(20px, 3vw, 32px); transition: border-color 0.4s;
+    }
+    .tools__category:hover { border-color: rgba(79,195,247,0.2); }
+    .tools__cat-title {
+      font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 16px; display: block;
+    }
+    .tools__list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tools__item {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--text-secondary);
+      border: 1px solid var(--border); padding: 5px 10px; border-radius: 2px;
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .tools__item:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Clinical knowledge */
+    .clinical__section { background: var(--bg-2); }
+    .clinical__grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px,100%), 1fr)); gap: 16px;
+    }
+    .clinical__card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+      padding: clamp(20px, 3vw, 32px); transition: border-color 0.4s;
+    }
+    .clinical__card:hover { border-color: rgba(79,195,247,0.2); }
+    .clinical__specialty {
+      font-family: var(--font-display); font-size: 22px; letter-spacing: 0.04em;
+      color: var(--text-primary); margin-bottom: 14px;
+    }
+    .clinical__topics { display: flex; flex-direction: column; gap: 6px; }
+    .clinical__topic {
+      font-size: 12px; color: var(--text-secondary);
+      padding-left: 14px; position: relative;
+    }
+    .clinical__topic::before { content: '—'; position: absolute; left: 0; color: var(--text-tertiary); font-size: 10px; }
+
+    /* Philosophy quote */
+    .skills__quote {
+      font-family: var(--font-display); font-size: clamp(40px, 7vw, 88px);
+      line-height: 0.9; color: var(--text-primary); margin: clamp(48px,7vw,80px) 0;
+      text-align: center; letter-spacing: 0.01em;
+    }
+    .skills__quote em { font-style: normal; color: transparent; -webkit-text-stroke: 1px rgba(232,234,237,0.2); }
+  </style>
+</head>
+<body class="is-loading">
+  <div id="loader"><div class="loader__logo">SK</div><div class="loader__bar-wrap"><div class="loader__bar-fill" id="loaderFill"></div></div><div class="loader__pct" id="loaderPct">0%</div></div>
+  <div id="pageTransition" aria-hidden="true"></div>
+  <div id="scrollProgress" aria-hidden="true"><div id="scrollBar"></div></div>
+  <div id="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"></div></div>
+
+  <nav id="nav" role="navigation" aria-label="Primary">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo" data-transition>SK</a>
+      <ul class="nav__links" role="list">
+        <li><a href="index.html" class="nav__link" data-transition>Home</a></li>
+        <li><a href="about.html" class="nav__link" data-transition>About</a></li>
+        <li><a href="experience.html" class="nav__link" data-transition>Experience</a></li>
+        <li><a href="skills.html" class="nav__link active" data-transition>Skills</a></li>
+        <li><a href="contact.html" class="nav__link nav__link--cta" data-transition>Connect</a></li>
+      </ul>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="page-hero">
+      <div class="page-hero__content">
+        <div class="page-hero__eyebrow">
+          <div class="page-hero__eyebrow-dot"></div>
+          <span>04 — Skills</span>
+        </div>
+        <h1 class="page-hero__title">CAPABILITY<br><em>STACK</em></h1>
+      </div>
+    </section>
+
+    <!-- CORE SKILLS -->
+    <section style="background:var(--bg-2)">
+      <div class="section__container">
+        <div class="section__label reveal-up">
+          <span class="section__num">—</span>
+          <div class="section__label-line"></div>
+          <span>Core Domains</span>
+        </div>
+        <h2 class="section__title reveal-up">Skill<br><em>Architecture</em></h2>
+        <div class="skills__grid">
+          <article class="skill__card reveal-up" aria-labelledby="sk-health">
+            <span class="skill__icon" aria-hidden="true">⚕</span>
+            <h3 id="sk-health" class="skill__title">Healthcare Sales</h3>
+            <ul class="skill__list">
+              <li>Institutional BD</li>
+              <li>C-Suite Engagement</li>
+              <li>Specialist Detailing</li>
+              <li>KOL Management</li>
+              <li>Government Hospital Navigation</li>
+              <li>Consignment Channel Management</li>
+              <li>Territory Development (Zero-Base)</li>
+            </ul>
+            <div class="skill__bar-wrap"><div class="skill__bar" data-pct="92"></div></div>
+            <div class="skill__bar-pct">92% Proficiency</div>
+          </article>
+          <article class="skill__card reveal-up" aria-labelledby="sk-dev">
+            <span class="skill__icon" aria-hidden="true">&lt;/&gt;</span>
+            <h3 id="sk-dev" class="skill__title">Front-End Dev</h3>
+            <ul class="skill__list">
+              <li>HTML5 / CSS3</li>
+              <li>JavaScript (ES6+)</li>
+              <li>GSAP Animations</li>
+              <li>Responsive & Mobile-First Design</li>
+              <li>Lenis Smooth Scroll</li>
+              <li>Performance Optimization</li>
+              <li>Netlify / GitHub Deploy</li>
+            </ul>
+            <div class="skill__bar-wrap"><div class="skill__bar" data-pct="78"></div></div>
+            <div class="skill__bar-pct">78% Proficiency</div>
+          </article>
+          <article class="skill__card reveal-up" aria-labelledby="sk-design">
+            <span class="skill__icon" aria-hidden="true">◈</span>
+            <h3 id="sk-design" class="skill__title">Design & Brand</h3>
+            <ul class="skill__list">
+              <li>Brand Identity Systems</li>
+              <li>UI / UX Concepts</li>
+              <li>Visual Hierarchy</li>
+              <li>Typography Systems</li>
+              <li>Logo & Icon Design</li>
+              <li>Canva Pro / Figma</li>
+              <li>Design-for-Conversion</li>
+            </ul>
+            <div class="skill__bar-wrap"><div class="skill__bar" data-pct="82"></div></div>
+            <div class="skill__bar-pct">82% Proficiency</div>
+          </article>
+          <article class="skill__card reveal-up" aria-labelledby="sk-seo">
+            <span class="skill__icon" aria-hidden="true">↑</span>
+            <h3 id="sk-seo" class="skill__title">SEO & Growth</h3>
+            <ul class="skill__list">
+              <li>On-Page SEO</li>
+              <li>Schema Markup</li>
+              <li>Content Architecture</li>
+              <li>Analytics & Reporting</li>
+              <li>Lead Generation Systems</li>
+              <li>Conversion Architecture</li>
+              <li>WhatsApp Business Flow</li>
+            </ul>
+            <div class="skill__bar-wrap"><div class="skill__bar" data-pct="74"></div></div>
+            <div class="skill__bar-pct">74% Proficiency</div>
+          </article>
+          <article class="skill__card reveal-up" aria-labelledby="sk-b2b">
+            <span class="skill__icon" aria-hidden="true">◻</span>
+            <h3 id="sk-b2b" class="skill__title">B2B Sales</h3>
+            <ul class="skill__list">
+              <li>Consultative Selling</li>
+              <li>Pipeline Management</li>
+              <li>KPI-Driven Performance</li>
+              <li>Objection Handling</li>
+              <li>Multi-Stakeholder Navigation</li>
+              <li>Proposal Development</li>
+            </ul>
+            <div class="skill__bar-wrap"><div class="skill__bar" data-pct="85"></div></div>
+            <div class="skill__bar-pct">85% Proficiency</div>
+          </article>
+          <article class="skill__card reveal-up" aria-labelledby="sk-comm">
+            <span class="skill__icon" aria-hidden="true">◎</span>
+            <h3 id="sk-comm" class="skill__title">Communication</h3>
+            <ul class="skill__list">
+              <li>C-Suite Presentations</li>
+              <li>Clinical Proposal Writing</li>
+              <li>Cross-cultural Fluency</li>
+              <li>Urdu / Kashmiri / Hindi / English</li>
+              <li>Stakeholder Relationship Management</li>
+            </ul>
+            <div class="skill__bar-wrap"><div class="skill__bar" data-pct="90"></div></div>
+            <div class="skill__bar-pct">90% Proficiency</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOLS MATRIX -->
+    <section class="tools__section">
+      <div class="section__container">
+        <div class="section__label reveal-up">
+          <span class="section__num">—</span>
+          <div class="section__label-line"></div>
+          <span>Tools & Platforms</span>
+        </div>
+        <h2 class="section__title reveal-up">The<br><em>Toolkit</em></h2>
+        <div class="tools__grid">
+          <div class="tools__category reveal-up">
+            <span class="tools__cat-title">Development</span>
+            <div class="tools__list">
+              <span class="tools__item">HTML5</span><span class="tools__item">CSS3</span>
+              <span class="tools__item">JavaScript</span><span class="tools__item">GSAP</span>
+              <span class="tools__item">Three.js</span><span class="tools__item">Lenis</span>
+            </div>
+          </div>
+          <div class="tools__category reveal-up">
+            <span class="tools__cat-title">Deployment</span>
+            <div class="tools__list">
+              <span class="tools__item">Netlify</span><span class="tools__item">GitHub</span>
+              <span class="tools__item">Git</span><span class="tools__item">VS Code</span>
+            </div>
+          </div>
+          <div class="tools__category reveal-up">
+            <span class="tools__cat-title">Design</span>
+            <div class="tools__list">
+              <span class="tools__item">Figma</span><span class="tools__item">Canva Pro</span>
+              <span class="tools__item">Typography</span><span class="tools__item">Color Systems</span>
+            </div>
+          </div>
+          <div class="tools__category reveal-up">
+            <span class="tools__cat-title">Analytics & SEO</span>
+            <div class="tools__list">
+              <span class="tools__item">Google Analytics</span><span class="tools__item">Search Console</span>
+              <span class="tools__item">Schema.org</span><span class="tools__item">SEO Auditing</span>
+            </div>
+          </div>
+          <div class="tools__category reveal-up">
+            <span class="tools__cat-title">Sales & CRM</span>
+            <div class="tools__list">
+              <span class="tools__item">CRM Platforms</span><span class="tools__item">Pipeline Tools</span>
+              <span class="tools__item">WhatsApp Business</span><span class="tools__item">Lead Funnels</span>
+            </div>
+          </div>
+          <div class="tools__category reveal-up">
+            <span class="tools__cat-title">Communication</span>
+            <div class="tools__list">
+              <span class="tools__item">Proposal Writing</span><span class="tools__item">Clinical Detailing</span>
+              <span class="tools__item">Presentation Design</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLINICAL KNOWLEDGE -->
+    <section class="clinical__section">
+      <div class="section__container">
+        <div class="section__label reveal-up">
+          <span class="section__num">—</span>
+          <div class="section__label-line"></div>
+          <span>Clinical Intelligence</span>
+        </div>
+        <h2 class="section__title reveal-up">Specialty<br><em>Fluency</em></h2>
+        <div class="clinical__grid">
+          <div class="clinical__card reveal-up">
+            <h3 class="clinical__specialty">Orthopaedics</h3>
+            <div class="clinical__topics">
+              <span class="clinical__topic">Osseointegration mechanisms</span>
+              <span class="clinical__topic">Fracture healing cascades</span>
+              <span class="clinical__topic">Implant material science</span>
+              <span class="clinical__topic">Surgical device applications</span>
+            </div>
+          </div>
+          <div class="clinical__card reveal-up">
+            <h3 class="clinical__specialty">Oncology</h3>
+            <div class="clinical__topics">
+              <span class="clinical__topic">NF-κB inhibition pathways</span>
+              <span class="clinical__topic">Tumour microenvironment</span>
+              <span class="clinical__topic">Immunomodulatory agents</span>
+              <span class="clinical__topic">Nutraceutical adjuncts</span>
+            </div>
+          </div>
+          <div class="clinical__card reveal-up">
+            <h3 class="clinical__specialty">General Medicine</h3>
+            <div class="clinical__topics">
+              <span class="clinical__topic">Metabolic disorder management</span>
+              <span class="clinical__topic">Protein supplementation science</span>
+              <span class="clinical__topic">Micronutrient therapy</span>
+            </div>
+          </div>
+          <div class="clinical__card reveal-up">
+            <h3 class="clinical__specialty">Dental</h3>
+            <div class="clinical__topics">
+              <span class="clinical__topic">Biomaterial applications</span>
+              <span class="clinical__topic">Post-surgical healing protocols</span>
+              <span class="clinical__topic">Specialty product detailing</span>
+            </div>
+          </div>
+        </div>
+
+        <blockquote class="skills__quote reveal-up">
+          Science<br>builds trust<br>that scripts<br><em>never will.</em>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section style="background:var(--bg)">
+      <div class="section__container" style="text-align:center">
+        <h2 class="section__title reveal-up" style="margin-bottom:32px">Ready to<br><em>Collaborate?</em></h2>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap" class="reveal-up">
+          <a href="contact.html" class="btn btn--primary" data-transition>
+            <span>Get in Touch</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H5M12 2v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </a>
+          <a href="experience.html" class="btn btn--ghost" data-transition><span>View Experience</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <p class="footer__copy">&copy; 2024 Sahil Kirmani · Srinagar, J&K</p>
+    <p class="footer__craft">Designed & Built with <span>precision</span></p>
+  </footer>
+
+  <div class="wa-float">
+    <span class="wa-float__label">Let's connect</span>
+    <a href="https://wa.me/918494040471?text=Hi%20Sahil%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="wa-float__btn" aria-label="Chat on WhatsApp">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+    </a>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="shared.js"></script>
+</body>
+</html>
